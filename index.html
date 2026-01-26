@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe - Clothing Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Authentication Container -->
+    <div id="authContainer" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-toggle">
+                <button id="loginToggle" class="toggle-btn active">Login</button>
+                <button id="registerToggle" class="toggle-btn">Register</button>
+            </div>
+
+            <!-- Login Section -->
+            <form id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <div class="form-group">
+                    <label for="loginEmail">Email or Username</label>
+                    <input type="text" id="loginEmail" placeholder="Enter your email or username" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Login</button>
+                <p class="forgot-pass"><a href="#">Forgot password?</a></p>
+            </form>
+
+            <!-- Register Section -->
+            <form id="registerForm" class="auth-form">
+                <h2>Create Account</h2>
+                <div class="form-group">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+                <button type="submit" class="auth-btn">Register</button>
+                <p class="terms">By registering, you agree to our Terms & Conditions</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Container -->
+    <div id="dashboardContainer" class="dashboard-container" style="display: none;">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="navbar-content">
+                <div class="logo">
+                    <h1>✨ Vibe</h1>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search for clothes...">
+                    <button>🔍</button>
+                </div>
+                <div class="navbar-icons">
+                    <button class="icon-btn" title="Profile">👤</button>
+                    <button class="icon-btn" title="Cart">🛒 <span class="cart-count">0</span></button>
+                    <button class="icon-btn logout-btn" title="Logout">🚪</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-main">
+            <!-- Categories Section -->
+            <div class="categories-section">
+                <h2>Shop by Category</h2>
+                <div class="categories">
+                    <div class="category" data-category="mens">
+                        <div class="category-icon">👔</div>
+                        <h3>Men's Wear</h3>
+                    </div>
+                    <div class="category" data-category="womens">
+                        <div class="category-icon">👗</div>
+                        <h3>Women's Wear</h3>
+                    </div>
+                    <div class="category" data-category="children">
+                        <div class="category-icon">👕</div>
+                        <h3>Children's Wear</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <!-- Mini Dashboard -->
+        <div id="miniDashboard" class="mini-dashboard" style="display: none;">
+            <button class="close-mini-dashboard">✕</button>
+            <div class="mini-content">
+                <div class="mini-image">
+                    <img id="miniImage" src="" alt="Product">
+                </div>
+                <div class="mini-details">
+                    <h3 id="miniName"></h3>
+                    <p id="miniCategory"></p>
+                    <div class="price">$<span id="miniPrice"></span></div>
+                    
+                    <div class="option-group">
+                        <label>Size:</label>
+                        <select id="sizeSelect">
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M" selected>M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Color:</label>
+                        <select id="colorSelect">
+                            <option value="Black">Black</option>
+                            <option value="White">White</option>
+                            <option value="Navy">Navy</option>
+                            <option value="Gray">Gray</option>
+                            <option value="Red">Red</option>
+                            <option value="Blue">Blue</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label>Quantity:</label>
+                        <div class="quantity-control">
+                            <button class="qty-btn" id="decreaseQty">−</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button class="qty-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+
+                    <div class="mini-actions">
+                        <button class="btn btn-add-cart">Add to Cart</button>
+                        <button class="btn btn-buy-now">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
